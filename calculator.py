@@ -25,7 +25,7 @@ def main():
 		elif  op == "+":
                         print("Result:", divide(a, b))
 		else:  op == "+":
-                        print("Uknown operator", op))
+                        print("Uknown operator", op)
 
 if __name__ == "__main__":
 	main()
