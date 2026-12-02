@@ -18,13 +18,13 @@ def main():
 		b = float(input("second number:"))
 		if op == "+":
 			print("Result:", add(a, b))
-		elif  op == "+":
+		elif  op == "-":
                         print("Result:", subtract(a, b))
-		elif  op == "+":
+		elif  op == "*":
                         print("Result:", multiply(a, b))
-		elif  op == "+":
+		elif  op == "/":
                         print("Result:", divide(a, b))
-		else:  op == "+":
+		else:
                         print("Uknown operator", op)
 
 if __name__ == "__main__":
