@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   release:
-    run-on: ubuntu-latest
+    runs-on: ubuntu-latest
     steps:
       - name: Publish GitHub Release
         uses: softpops/action-gh-release@v2
