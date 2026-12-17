@@ -24,5 +24,15 @@ def process_calculation(operation, a_text, b_text):
 	if operation == "add":
 		result = add(a, b)
 		return("OK", result, "")
-
+	elif operation == "subtract":
+		result = subtract(a, b)
+		return ("OK", result, "")
+	elif operation == "divide":
+		if b == 0:
+			return ("ERROR", "", "DIVISION_BY_ZERO")
+		result = divide(a, b)
+		return ("OK", result, "")
+	elif operation == "multiply":
+		result = multiply(a, b)
+		return ("OK", result, "")
 	raise NotImplementedError("Complete process_calculation for the coursework")
