@@ -39,15 +39,34 @@ Numbers 5 and 4 were selected as test numbers for "add" function.
 Expected: return number 9 with no errors. Testing fail because process_calculation() wasn't implement yet.
 Actual: 6 tests passed and one fail. Error NotImplementedError. Expected tuple wasn't returned
 - Before/fix commits: [hashes]
+Before:
+0da07fac3dd348b7ca77d0a879e9ed205789bbe6
+Fix:
+aab0ebc7f28f6de180d7dcc37fae12012853ee4d
 - Failing/passing local runs: [commands, outcomes and saved log paths]
 command: python3 -m pytest -v
 Outcome was with exit status 1 and saved into evidence/before.txt
+Log path: evidence/CI_before.txt
+After fix outcome was with exit status 0 and saved into evidence/after.txt
+Log path: evidence/CI_after.txt
 - Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
+URL of failed run:
+https://github.com/vpastushenkoart-design/calculator/actions/runs/49954643853/job/153974711260
+Screenshot path: evidence/CI_before.png
+Hash path: evidence/before_commit.txt
+URL to passed run:
+https://github.com/vpastushenkoart-design/calculator/actions/runs/50087317722/job/154423830981
+Screenshot path: evidence/CI_after.png
+Hash path: evidence/after_commit.txt
 - CI diagnosis: [event, runner, job, failed step and useful log message]
 - Cause and implementation fix: [explain what changed and why]
-The pytest shows the NotImplementedError message.
+Before fix the pytest shows the NotImplementedError message.
 The function cannot perform the calculation or return the expected tuple because of missing implementation of process_calculation.
-## 3. Repeatable checks and local hook
+Now after fix the program validate the input with: removing the unnecessary whitespaces using .strip(),
+operands converting into float numbers,
+added error handling for invalid inputs and dividing by zero.
+Also three elements of the tuple returned and all 7 tests passed.
+# 3. Repeatable checks and local hook
 
 - Common check script: [path and invocation used locally and in CI]
 - Prerequisites and hook installation: [commands or README reference]
