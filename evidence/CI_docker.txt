@@ -1,0 +1,7 @@
+Run the tests:
+passed
+Run container smoke batch:
+Record 2: DIVISION_BY_ZERO
+Processed 4 records: 3 succeeded, 1 failed.
+Check smoke test output: 
+Smoke test passed
