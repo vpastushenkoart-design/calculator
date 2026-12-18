@@ -18,15 +18,21 @@ submit the final CI run as a separate PDF or screenshot.
 
 - Starting commit: [hash before coursework changes]
 58447473d6a3959d836e6d27d4668eb3e8ea5cfc
+
 - Reused lab files, tests and examples: [identify and acknowledge]
-Will be reused: calculator.py test_calculator.py check.sh ci.yml
+Will be reused: calculator.py - original calculator functions
+test_calculator.py - original calculator tests
+check.sh - loacl quality check script
+ci.yml/.github/workflows - original CIworkflows
 
 - Feature branch and PR: [name, URL and saved PR file in evidence/]
 Feature branch: coursework
 PR: --------
+Screenshot path: 
 
 - Self-review: [what you checked in the diff and the outcome]
--------
+I kept the original calculator functions and all 19 tests passed. 
+Also I compared native and docker output files using diff and no difference were found. 
 
 ## 2. Test failure, diagnosis and fix
 
@@ -35,7 +41,9 @@ missing feature is acceptable; retain the test in the final suite.
 
 - Requirement and retained test: [R number, test file/function]
 R1, R5, filename test_batch_calculator.py
-test_batch_add - running all earlier emplemented test toghether to check if new functionality affects previous calculator functions
+test_batch_add - checks if process_calculation works properly (add two numbers and return expected tuple).
+Also the original calculator functionality was tested and oeassed pytests. 
+
 - Expected result and actual failure: [your explanation]
 Numbers 5 and 4 were selected as test numbers for "add" function.
 Expected: return number 9 with no errors. Testing fail because process_calculation() wasn't implement yet.
@@ -63,7 +71,15 @@ URL to passed run:
 https://github.com/vpastushenkoart-design/calculator/actions/runs/50087317722/job/154423830981
 Screenshot path: evidence/CI_after.png
 Hash path: evidence/after_commit.txt
+
 - CI diagnosis: [event, runner, job, failed step and useful log message]
+Event: push to the coursework branch
+Runner: Ubuntu
+Job: testing
+Failed steps: running the tests
+The CI workflow failed because test_batch_add returned NotImplementedError. 
+Because process_calculation function was not imlemented yet.
+6 tests passed and 1 failed which caused the check script to return non zero value.
 
 - Cause and implementation fix: [explain what changed and why]
 Before fix the pytest shows the NotImplementedError message.
@@ -83,6 +99,7 @@ These scripts runs all pytests and returns a non-zero exit status if test fails
 commands:
 python -m venv .venv
 source .venv/bin/activate
+python3 -m pip install -r requirements-dev.txt
 chmod +x check.sh
 chmod +x hooks/pre-commit
 git config core.hooksPath hooks
@@ -110,8 +127,10 @@ Successful hash:
 7aff0283ba6ed36fda2bbc7fb9fcbbfb5e8929f4
 
 - Hook limitations and independent CI checks: [your explanation]
-After cloning the repository the hook must be enabled separately. 
-Also hooks can be bypassed with git commit commands.
+After cloning the repository the hook must be enabled separately 
+because local git configuration is not transferred when cloning. 
+Also hooks can be bypassed with git commit commands 
+so it cannot guarantee that every commit passed the tests.
 
 
 The hook may use the same failure case as section 2 or another case. A blocked
@@ -146,6 +165,9 @@ a80584625bf9b6f5b688383a30aec452025d316c
 A bind mount connects docker-results/ directory to /work inside the container.
 Then the container reads the input CSV files from /work and generate output in same directory.
 The output is accessible on local machine after the container is removed
+Comparison commands:
+diff evidence/normal.csv docker-result/normal-output.csv
+diff evidence/batch_mixed.csv docker-result/mixed-output.csv
 
 - Mixed-run interpretation: [summary, one error and later successful records]
 The mixed batch creates 4 successed and 4 failed records.
@@ -163,6 +185,8 @@ Python 3.14.4
 Pytest 9.2.0
 Docker 29.1.3
 Python virtual enviroment(.venv)
+Docker base image python:3.11-slim
+CI python version 3.11
 Ubuntu 
 ## 5. Container checks in CI during development
 
@@ -178,7 +202,7 @@ evidence/CI_docker.png
 
 - Test gate, image build and smoke-test outcomes: [steps and results]
 All 19 automated tests passed. the docker image was successfully build and tagged as calculator:ci.
-Four smoke tests (include zero error) were preceed.
+Four smoke tests (include zero error) were preceed and returned the expected error.
 
 - Smoke fixture and expected-output check: [paths and what is asserted]
 Files;
@@ -187,17 +211,29 @@ smoke/expected.csv - contains expected results
 smoke/check_output.sh - comparinf results with diff.
 
 - Failure handling: [why failed tests stop the build and wrong output fails CI]
-Invalid output will cause diff to return a zero exit status which will affect the entire CI workflow.
-Failed pytests prevent the docker build from executing. Even one test fail will return non zero exit status. 
-GitHub will mark it as a fail and docker build will be skipped with some of smoke tests steps.
-This will prevent GitHub actions from packaging and fails automation.
+If any pytest fails, check.sh returns a non zero exit status.
+Github marks the step as failed and dockerfile build and smoke testing steps are skipped.
+And if the dockerfile fails to execute the workflow also fails.
+The smoke uses diff to compare the generated output with expected CSV file.
+If the files are different or missing diff will returns a non zero exit status and CI fails.
+If the files match diff returns 0 and smoke tests passes.
 
 
 ## 6. Reproduction notes
 
 - Checkout tested during development: [commit]
+hash: 035797c78991e5845abf193aebcb66f922f1ab5f
+
 - Documented setup and commands tried: [README reference]
+A separate copy of repo was created in calculator-dev-check
+New python virtual enviroment was created and the requirements were installed foolowing README.md.
+Local hook was configured again.
+
 - Outcome and any limitations: [your results]
+All 19 tests passed.
+The normal and mixed batches were executed successfully.
+There were no difference between native and docker output files.
+The virtual enviroment, docker and local git hook configuration needed to be set up again after cloning.
 
 The final fresh checkout must test the declared release commit. Record itsoutcome in `SUBMISSION.txt` after the documentation is committed, CI passes
 and the final commit is tagged. Do not create another commit just to insert
