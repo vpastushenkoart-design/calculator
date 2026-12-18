@@ -69,10 +69,40 @@ Also three elements of the tuple returned and all 7 tests passed.
 # 3. Repeatable checks and local hook
 
 - Common check script: [path and invocation used locally and in CI]
+script location: check.sh with local execution command ./check.sh
+GitHub executes through ci.yml
+These scripts runs all pytests and returns a non-zero exit status if test fails
 - Prerequisites and hook installation: [commands or README reference]
+commands:
+python -m venv .venv
+source .venv/bin/activate
+chmod +x check.sh
+chmod +x hooks/pre-commit
+git config core.hooksPath hooks
 - Blocked commit attempt: [short transcript, base commit and working-tree state]
+Base commit- evidence/hook_commit_failed.txt contains the hash of the last successful commit before the failed attempt
+hash:
+ed373ea03e2e3006068171f38022b6e54e1c2846
+evidence/hook_blocked.txt contains log of unsuccessful attempt. 
+7 tests passed and 4 fails because batch operations wasn't implemented yet.
+Due to non-zero value was returned Git blocked the commit.
+Modified file: test_batch_calculator.py
+Added tests:
+test_batch_subtract()
+test_batch_multiply()
+test_batch_divide()
+test_batch_zero_divide()
 - Permitted commit after the fix: [short transcript and resulting hash]
+Remaining operations were implemented in batch_calculator.py: subtraction, multplication, division and dividing by zero.
+When the commit was attempted again the pre-commit hook executed check.sh and all 11 tests passed.
+Git create a new coomit with a new hash after the script returned exit status 0.
+Successful commit log - evidence/hook_allowed.txt
+Successful hash:
+7aff0283ba6ed36fda2bbc7fb9fcbbfb5e8929f4
 - Hook limitations and independent CI checks: [your explanation]
+After cloning the repository the hook must be enabled separately. 
+Also hooks can be bypassed with git commit commands.
+
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
