@@ -1,0 +1,12 @@
+.git/
+.github/
+.vrnv/
+.env
+__pycache__/
+.pytest_cache/
+evidence/
+docker-results/
+results.csv
+mixed_results.csv
+*.tar
+*.zip

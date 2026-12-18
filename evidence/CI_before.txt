@@ -1,0 +1,57 @@
+﻿2026-12-17T01:54:15.8830340Z ##[group]Run ./check.sh
+2026-12-17T01:54:15.8830720Z [36;1m./check.sh[0m
+2026-12-17T01:54:15.8868158Z shell: /usr/bin/bash -e {0}
+2026-12-17T01:54:15.8868472Z env:
+2026-12-17T01:54:15.8868805Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-17T01:54:15.8869311Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-17T01:54:15.8869813Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-17T01:54:15.8870269Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-17T01:54:15.8870706Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-17T01:54:15.8871174Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-17T01:54:15.8871572Z ##[endgroup]
+2026-12-17T01:54:15.8970681Z Calculator quality check
+2026-12-17T01:54:16.3493189Z ============================= test session starts ==============================
+2026-12-17T01:54:16.3494454Z platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.11.18/x64/bin/python3
+2026-12-17T01:54:16.3495321Z cachedir: .pytest_cache
+2026-12-17T01:54:16.3495640Z rootdir: /home/runner/work/calculator/calculator
+2026-12-17T01:54:16.3602497Z collecting ... collected 7 items
+2026-12-17T01:54:16.3602890Z 
+2026-12-17T01:54:16.3747572Z test_batch_calculator.py::test_batch_add FAILED                          [ 14%]
+2026-12-17T01:54:16.3752950Z test_calculator.py::test_add PASSED                                      [ 28%]
+2026-12-17T01:54:16.3758863Z test_calculator.py::test_subtract PASSED                                 [ 42%]
+2026-12-17T01:54:16.3763947Z test_calculator.py::test_multiply PASSED                                 [ 57%]
+2026-12-17T01:54:16.3768973Z test_calculator.py::test_divide PASSED                                   [ 71%]
+2026-12-17T01:54:16.3774035Z test_calculator.py::test_divide_uneven PASSED                            [ 85%]
+2026-12-17T01:54:16.3883090Z test_calculator.py::test_CircleArea PASSED                               [100%]
+2026-12-17T01:54:16.3883731Z 
+2026-12-17T01:54:16.3883978Z =================================== FAILURES ===================================
+2026-12-17T01:54:16.3884638Z ________________________________ test_batch_add ________________________________
+2026-12-17T01:54:16.3885244Z 
+2026-12-17T01:54:16.3885406Z     def test_batch_add():
+2026-12-17T01:54:16.3885818Z >   	result = process_calculation("add", "5", "4")
+2026-12-17T01:54:16.3886337Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-17T01:54:16.3886664Z 
+2026-12-17T01:54:16.3886839Z test_batch_calculator.py:4: 
+2026-12-17T01:54:16.3887351Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-12-17T01:54:16.3887770Z 
+2026-12-17T01:54:16.3887987Z operation = 'add', a_text = '5', b_text = '4'
+2026-12-17T01:54:16.3888317Z 
+2026-12-17T01:54:16.3888566Z     def process_calculation(operation, a_text, b_text):
+2026-12-17T01:54:16.3889229Z         """Return (status, result, error_code) for one calculation.
+2026-12-17T01:54:16.3889760Z     
+2026-12-17T01:54:16.3890340Z         Inputs are strings. Trim whitespace and use the four imported lab functions.
+2026-12-17T01:54:16.3891068Z         Success: ("OK", numeric_result, "").
+2026-12-17T01:54:16.3891731Z         The error_code is empty on success because there is no error to report.
+2026-12-17T01:54:16.3892464Z         Error: ("ERROR", "", error_code).
+2026-12-17T01:54:16.3892899Z     
+2026-12-17T01:54:16.3893431Z         Check errors in order: UNKNOWN_OPERATION, INVALID_NUMBER, DIVISION_BY_ZERO.
+2026-12-17T01:54:16.3894301Z         See the brief for the full contract. You may add small helper functions.
+2026-12-17T01:54:16.3895118Z         """
+2026-12-17T01:54:16.3895704Z >       raise NotImplementedError("Complete process_calculation for the coursework")
+2026-12-17T01:54:16.3896632Z E       NotImplementedError: Complete process_calculation for the coursework
+2026-12-17T01:54:16.3897177Z 
+2026-12-17T01:54:16.3897384Z batch_calculator.py:21: NotImplementedError
+2026-12-17T01:54:16.3898355Z =========================== short test summary info ============================
+2026-12-17T01:54:16.3899435Z FAILED test_batch_calculator.py::test_batch_add - NotImplementedError: Complete process_calculation for the coursework
+2026-12-17T01:54:16.3900506Z ========================= 1 failed, 6 passed in 0.03s ==========================
+2026-12-17T01:54:16.4105365Z ##[error]Process completed with exit code 1.

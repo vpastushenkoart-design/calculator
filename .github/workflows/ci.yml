@@ -2,7 +2,7 @@ name: Calculator CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, coursework]
   pull_request:
 
 permissions:
@@ -21,4 +21,13 @@ jobs:
       - name: Install the test tools
         run: python -m pip install -r requirements-dev.txt
       - name: Run the tests
-        run: python -m pytest -v
+        run: ./check.sh
+      - name: Build docker image
+        run: docker build -t calculator:ci .
+      - name: Run container smoke batch
+        run: |
+         mkdir -p docker-results
+         cp smoke/input.csv docker-results/smoke_input.csv
+         docker run --rm -v "$PWD/docker-results:/work" calculator:ci /work/smoke_input.csv /work/smoke_output.csv
+      - name: Check smoke test output
+        run: ./smoke/check_output.sh
